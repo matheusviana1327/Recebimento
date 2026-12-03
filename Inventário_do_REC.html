@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#0b5cab">
+<title>Bipagem de Placas</title>
+<script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<style>
+  :root{--azul:#0b5cab;--verde:#1f9d55;--verm:#d64545;--cinza:#f2f4f7;--txt:#1d2433}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--cinza);color:var(--txt)}
+  header{background:var(--azul);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+  header h1{font-size:18px;margin:0}
+  .badge{background:#fff;color:var(--azul);border-radius:20px;padding:4px 12px;font-weight:700}
+  main{padding:12px;max-width:600px;margin:auto}
+  .card{background:#fff;border-radius:12px;padding:12px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  label{font-size:12px;color:#667;display:block;margin:6px 0 4px}
+  input{width:100%;padding:12px;font-size:16px;border:1px solid #cfd6e0;border-radius:8px}
+  button{border:0;border-radius:10px;padding:14px;font-size:16px;font-weight:600;cursor:pointer;width:100%}
+  .row{display:flex;gap:8px}
+  .row>*{flex:1}
+  .b-azul{background:var(--azul);color:#fff}
+  .b-verde{background:var(--verde);color:#fff}
+  .b-verm{background:var(--verm);color:#fff}
+  .b-cinza{background:#e3e8ef;color:var(--txt)}
+  #reader{width:100%;border-radius:10px;overflow:hidden;margin-top:8px;display:none}
+  #msg{min-height:22px;font-weight:600;margin-top:8px;text-align:center}
+  .ok{color:var(--verde)} .erro{color:var(--verm)}
+  ul{list-style:none;padding:0;margin:0}
+  li{display:flex;justify-content:space-between;align-items:center;padding:10px 4px;border-bottom:1px solid #eef1f5}
+  li .n{color:#99a;width:34px}
+  li .c{flex:1;font-family:ui-monospace,monospace;font-size:15px;word-break:break-all}
+  li .h{color:#99a;font-size:12px;margin-right:8px}
+  li button{width:auto;padding:6px 10px;background:none;color:var(--verm);font-size:18px}
+  .vazio{text-align:center;color:#99a;padding:16px}
+  details summary{cursor:pointer;font-weight:600}
+  .hist{font-size:13px;color:#556;padding:6px 0;border-bottom:1px solid #eef1f5}
+</style>
+</head>
+<body>
+<header>
+  <h1>📦 Bipagem de Placas</h1>
+  <span class="badge" id="contador">0</span>
+</header>
+<main>
+  <div class="card">
+    <div class="row">
+      <div><label>Lote / Referência</label><input id="lote" placeholder="Ex.: Recebimento 0008"></div>
+    </div>
+    <label>WhatsApp destino (DDD + número)</label>
+    <input id="fone" type="tel" inputmode="numeric" placeholder="Ex.: 51999998888">
+  </div>
+
+  <div class="card">
+    <button class="b-azul" id="btnCam">📷 Abrir câmera</button>
+    <div id="reader"></div>
+    <label>Ou digite / use o coletor (Enter adiciona)</label>
+    <input id="manual" placeholder="Código da placa" autocomplete="off" autocapitalize="characters">
+    <div id="msg"></div>
+  </div>
+
+  <div class="card">
+    <ul id="lista"></ul>
+  </div>
+
+  <div class="card">
+    <button class="b-verde" id="btnEnviar">✅ Finalizar e enviar no WhatsApp</button>
+    <div class="row" style="margin-top:8px">
+      <button class="b-cinza" id="btnCopiar">📋 Copiar lista</button>
+      <button class="b-verm" id="btnLimpar">🗑️ Limpar lote</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <details><summary>Lotes enviados (últimos 20)</summary><div id="historico"></div></details>
+  </div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const LS = {
+  get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},
+  set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+let itens = LS.get('bip_itens', []);
+let historico = LS.get('bip_hist', []);
+$('fone').value = LS.get('bip_fone','');
+$('lote').value = LS.get('bip_lote','');
+$('fone').oninput = e => LS.set('bip_fone', e.target.value);
+$('lote').oninput = e => LS.set('bip_lote', e.target.value);
+
+let ctx;
+function bip(ok=true){
+  try{
+    ctx = ctx || new (window.AudioContext||window.webkitAudioContext)();
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.frequency.value = ok ? 1800 : 300; o.connect(g); g.connect(ctx.destination);
+    g.gain.value = .2; o.start(); o.stop(ctx.currentTime + (ok ? .12 : .4));
+  }catch(e){}
+  if(navigator.vibrate) navigator.vibrate(ok ? 80 : [200,100,200]);
+}
+function aviso(t, ok=true){ const m=$('msg'); m.textContent=t; m.className = ok?'ok':'erro'; }
+
+function hora(){ return new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}); }
+function adicionar(cod){
+  cod = (cod||'').trim().toUpperCase();
+  if(!cod) return;
+  if(itens.some(i=>i.c===cod)){ bip(false); aviso('⚠️ Já bipado: '+cod, false); return; }
+  itens.push({c:cod,h:hora()}); LS.set('bip_itens', itens);
+  bip(true); aviso('✔ '+cod); render();
+}
+function remover(idx){
+  if(!confirm('Remover '+itens[idx].c+'?')) return;
+  itens.splice(idx,1); LS.set('bip_itens', itens); render();
+}
+function render(){
+  $('contador').textContent = itens.length;
+  const ul = $('lista');
+  if(!itens.length){ ul.innerHTML='<div class="vazio">Nenhuma placa bipada ainda</div>'; return; }
+  ul.innerHTML = itens.map((i,k)=>`<li><span class="n">${k+1}</span><span class="c">${i.c}</span><span class="h">${i.h}</span><button onclick="remover(${k})">✕</button></li>`).reverse().join('');
+}
+function renderHist(){
+  $('historico').innerHTML = historico.length
+    ? historico.map(h=>`<div class="hist">${h.data} — <b>${h.lote||'sem ref.'}</b> — ${h.qtd} placas</div>`).join('')
+    : '<div class="vazio">Nenhum envio</div>';
+}
+
+$('manual').addEventListener('keydown', e=>{
+  if(e.key==='Enter'){ e.preventDefault(); adicionar(e.target.value); e.target.value=''; }
+});
+
+let scanner=null, ultimo='', ultimoT=0;
+$('btnCam').onclick = async ()=>{
+  if(scanner){ await scanner.stop().catch(()=>{}); scanner=null; $('reader').style.display='none'; $('btnCam').textContent='📷 Abrir câmera'; return; }
+  if(typeof Html5Qrcode==='undefined'){ aviso('Leitor não carregou (sem internet?). Use o campo manual.', false); return; }
+  $('reader').style.display='block';
+  scanner = new Html5Qrcode('reader',{experimentalFeatures:{useBarCodeDetectorIfSupported:true}});
+  try{
+    await scanner.start({facingMode:'environment'},{fps:12, qrbox:{width:280,height:140}},
+      txt=>{
+        const agora=Date.now();
+        if(txt===ultimo && agora-ultimoT<2500) return;
+        ultimo=txt; ultimoT=agora; adicionar(txt);
+      });
+    $('btnCam').textContent='⏹️ Fechar câmera';
+  }catch(err){
+    scanner=null; $('reader').style.display='none';
+    aviso('Não consegui abrir a câmera. Libere a permissão e abra o app por https.', false);
+  }
+};
+
+function montarTexto(){
+  const agora = new Date().toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
+  const lote = $('lote').value.trim();
+  let t = `*PLACAS BIPADAS*${lote?' – '+lote:''}\n📅 ${agora}\n📦 Total: ${itens.length}\n\n`;
+  t += itens.map((i,k)=>`${k+1}. ${i.c}`).join('\n');
+  return t;
+}
+$('btnEnviar').onclick = ()=>{
+  if(!itens.length){ aviso('Nada para enviar.', false); return; }
+  let fone = $('fone').value.replace(/\D/g,'');
+  if(fone && fone.length<=11) fone = '55'+fone;
+  const url = (fone ? 'https://wa.me/'+fone : 'https://wa.me/') + '?text=' + encodeURIComponent(montarTexto());
+  historico.unshift({data:new Date().toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}), lote:$('lote').value.trim(), qtd:itens.length});
+  historico = historico.slice(0,20); LS.set('bip_hist', historico); renderHist();
+  window.open(url,'_blank');
+  setTimeout(()=>{ if(confirm('Enviou certinho? Limpar o lote para começar outro?')){ itens=[]; LS.set('bip_itens',itens); render(); aviso(''); } }, 1500);
+};
+$('btnCopiar').onclick = async ()=>{
+  if(!itens.length) return;
+  try{ await navigator.clipboard.writeText(montarTexto()); aviso('Lista copiada ✔'); }
+  catch(e){ aviso('Não deu pra copiar automaticamente.', false); }
+};
+$('btnLimpar').onclick = ()=>{
+  if(itens.length && confirm('Apagar as '+itens.length+' placas do lote atual?')){ itens=[]; LS.set('bip_itens',itens); render(); aviso(''); }
+};
+
+render(); renderHist();
+</script>
+</body>
+</html>
