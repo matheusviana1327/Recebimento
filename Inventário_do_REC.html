@@ -154,7 +154,7 @@ function montarTexto(){
   const agora = new Date().toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
   const lote = $('lote').value.trim();
   let t = `*PLACAS BIPADAS*${lote?' – '+lote:''}\n📅 ${agora}\n📦 Total: ${itens.length}\n\n`;
-  t += itens.map((i,k)=>`${k+1}. ${i.c}`).join('\n');
+  Inventário_do_REC.html
   return t;
 }
 $('btnEnviar').onclick = ()=>{
