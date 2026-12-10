@@ -70,6 +70,54 @@ dialog{border:0;border-radius:16px;padding:22px;max-width:440px;width:calc(100% 
 body.preso nav,body.preso #pg{display:none!important}body:not(.preso) #login{display:none}
 #login{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:20px;background:#0a3d8f}#lf{background:#fff;border-radius:18px;padding:28px 24px;width:100%;max-width:380px}#lf h1{font-size:26px;margin:0 0 18px;line-height:1.15}#lf label{margin-top:14px}#lf button{width:100%;margin-top:20px}#lMsg{color:#a92720;font-weight:600;margin:14px 0 0}#lMsg:empty{display:none}
 .msgp{font-weight:600;margin:10px 0 0}.msgp:empty{display:none}
+
+/* ===== adaptação ao aparelho ===== */
+#bb,.socel{display:none}
+@media(max-width:899px){
+.sopc,#menu{display:none!important}.socel{display:block}
+body{font-size:15px;padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+#bb{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}body.preso #bb{display:none}
+#bb button{flex:1;background:none;color:var(--mut);border-radius:0;font-size:13px;padding:6px 0;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}#bb button[aria-current=page]{color:var(--ok);box-shadow:inset 0 3px var(--ok)}#bb svg{width:22px;height:22px}
+header{min-height:48px;padding:6px 12px}header h1{font-size:16px}#toast{bottom:78px}
+main{padding:10px}.card{padding:12px;margin-bottom:10px;border-radius:12px}.card h2{font-size:15px;margin-bottom:8px}.row{gap:8px}.row>*{flex-basis:130px}
+button{min-height:44px;padding:8px 12px;font-size:15px}label{font-size:13px;margin-bottom:2px}
+#locbox{margin-bottom:10px!important}
+#hero{padding:12px 14px;margin-bottom:10px;border-radius:12px}#hero .top{flex-wrap:nowrap;align-items:center;margin-bottom:8px;gap:10px}#hero .top>div{display:flex;align-items:center;gap:12px}#hero b.pc{font-size:38px;flex:none}#hero p{font-size:14px;line-height:1.25;margin:0!important}#hero svg{height:40px}
+#alerta{padding:10px 12px;gap:10px;flex-wrap:nowrap;margin-bottom:10px;font-size:14px}#alerta>div{flex:1}#alerta b{font-size:15px;line-height:1.2}#alerta button{flex:none}
+#kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}#kpis button{padding:9px 8px;min-height:62px;border-radius:10px}#kpis b{font-size:23px;margin:0}#kpis span{font-size:13px;white-space:nowrap}#kpis i{width:8px;height:8px;margin-right:4px}#kpis small{display:none}
+.bar{grid-template-columns:104px 1fr 34px;margin:4px 0;gap:8px}.bar .t{height:15px}.leg{margin-bottom:6px}.last{padding:7px 0}.last .cod{font-size:15px}
+#res,#ares{padding:12px 14px;min-height:0;margin-bottom:10px;border-radius:12px}#res strong,#ares strong{font-size:17px}#res .cod,#ares .cod{font-size:22px;margin:0}#res button,#ares button{margin-top:8px}
+#bip,#abip{min-height:48px;font-size:18px;padding:9px 12px}.okb{margin-top:8px}#chips button,.chips button{padding:6px 12px}#chips,.chips{margin:8px 0 2px;gap:6px}
+/* tabelas viram fichas */
+.tw{overflow:visible;max-height:none;border:0;margin-bottom:8px}#tb,#ta,#tz,.tw tbody{display:block}.tw thead{display:none}
+.tw tbody tr{display:grid;grid-template-columns:86px minmax(0,.6fr) minmax(98px,1fr) minmax(0,1fr);gap:1px 8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:6px;background:#fff}.tw tbody tr.mn{background:#dcebfb;border-color:#1a73d9}
+#tb tbody td,#ta tbody td,#tz tbody td{display:block;position:static;border:0!important;padding:0!important;background:none!important;min-width:0;white-space:normal;text-align:left!important;font-size:14px;overflow-wrap:anywhere}.tw tbody td[colspan]{grid-column:1/-1!important}
+.tw tbody td.w{grid-column:1/-1;grid-row:2;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;color:var(--mut)}.tw tbody td.p{grid-row:1;grid-column:1/3;font-size:16px!important}
+#tb td:nth-child(1)::before{content:"Código"}#tb td:nth-child(3)::before{content:"Qtd."}#tb td:nth-child(5)::before{content:"Atraso"}#tb td:nth-child(7)::before{content:"Local"}#ta td:nth-child(2)::before,#tz td:nth-child(4)::before{content:"Código"}#ta td:nth-child(4)::before{content:"Qtd."}#tz td:nth-child(6)::before{content:"Local"}#tz td:nth-child(7)::before{content:"Quem"}
+.tw tbody td::before{display:block;font-size:13px;line-height:1.2;color:var(--mut);font-weight:400}.tw tbody td[colspan]::before{content:none!important}
+#tb td:nth-child(6){grid-row:1;grid-column:3/5;text-align:right!important}#tb tbody td:nth-child(6),#ta tbody td:nth-child(7),#tz tbody td:nth-child(1):not([colspan]),#tz tbody td:nth-child(2){text-align:right!important}#tb td:nth-child(6) .lnk{min-height:32px;padding:2px 0;text-decoration:underline}#tb .tag{padding:0 6px}
+#ta td:nth-child(1):not([colspan]),#ta td:nth-child(6){display:none!important}#ta td:nth-child(7){grid-row:1;grid-column:3/5;text-align:right!important}#ta .lnk{padding:0;min-height:36px}
+#tz td:nth-child(1):not([colspan]){grid-row:1;grid-column:3;text-align:right!important;white-space:nowrap;overflow:visible}#tz td:nth-child(2){grid-row:1;grid-column:4;text-align:right!important}#tz td:nth-child(6){grid-column:2/4}
+.filt .tw thead{display:block;background:#eff5fc;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px}#v-placas.filt #tb thead th{position:static;background:none;padding:0;border:0;display:block;text-align:left}
+.filt #th{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}#v-placas.filt #th button{background:#0a3d8f;border-radius:20px;padding:6px 12px;min-height:40px;font-size:14px}.filt #tf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.filt #tf th::before{display:block;content:attr(data-t);font-size:13px;color:var(--mut);font-weight:400}#v-placas.filt #tf input,#v-placas.filt #tf select{width:100%;min-width:0}#v-placas>.card>.row>*{flex:1 1 28%!important;padding:6px 4px;font-size:13px}
+}
+@media(min-width:900px){main{max-width:none!important;padding:16px 20px}.card,#hero,#alerta,#kpis,#res,#ares{margin-bottom:14px}}
+@media(min-width:1200px){
+.tw{max-height:max(300px,calc(100vh - 362px))}#v-arm .tw{max-height:calc(100vh - 250px)}#v-hist .tw{max-height:calc(100vh - 340px)}#v-placas #chips{float:left;margin:10px 12px 0 0}#v-placas>.card>.row{justify-content:flex-end;margin:10px 0!important}
+#v-painel:not([hidden]){display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}#v-painel>*{margin:0!important}
+#v-painel>*{order:3}#locbox{order:1!important;grid-column:span 4;flex-wrap:nowrap;align-items:end}#locbox label{font-size:13px;margin-bottom:1px}#alerta{order:2!important;grid-column:span 8;padding:8px 20px;flex-wrap:nowrap}#alerta>div{display:flex;gap:4px 14px;align-items:baseline;flex-wrap:wrap}#alerta b{font-size:17px}#locbox:has(~#alerta[hidden]){grid-column:1/-1}
+#hero{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;padding:14px 22px}#hero .top{margin:0;gap:24px;flex-wrap:nowrap;align-items:center}#hero .top>div{display:flex;align-items:center;gap:20px}#hero b.pc{font-size:60px}#hero p{margin:0!important;font-size:16px;max-width:15em}#hero svg{height:76px}
+#kpis{grid-column:1/-1;grid-template-columns:repeat(6,minmax(0,1fr))}#kpis button{padding:10px 16px}#kpis b{font-size:30px}
+#cIdade,#cAnt,#cUlt{grid-column:span 4;height:max(330px,calc(100vh - 462px));overflow:auto;padding-top:0}#cIdade h2,#cAnt h2,#cUlt h2{position:sticky;top:0;background:#fff;padding:16px 0 10px;margin:0;z-index:1}
+#cPes,#cArm,#acoes{grid-column:span 4}#acoes{align-content:start}#acoes button{flex:1 1 100%}
+#v-bipar:not([hidden]),#v-arm:not([hidden]),#v-perfis:not([hidden]),#v-base:not([hidden]),#v-padrao:not([hidden]){display:grid;column-gap:14px;align-content:start;align-items:start}
+#v-bipar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#v-bipar>*{grid-column:1}#v-bipar>:last-child{grid-column:2;grid-row:1/span 9;max-height:calc(100vh - 96px);overflow:auto}
+#v-arm{grid-template-columns:minmax(340px,28%) minmax(0,1fr)}#v-arm>*{grid-column:1}#v-arm>:nth-child(4){grid-column:2;grid-row:1/span 9}
+#v-perfis{grid-template-columns:minmax(340px,30%) minmax(0,1fr)}#v-perfis .row>*{flex-basis:100%}
+#v-base,#v-padrao{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#v-base>*{grid-column:1}#v-base>#map{grid-column:2;grid-row:1/span 4}
+#padF{grid-column:1/-1}#v-padrao>.card{grid-column:2}#v-padrao{grid-template-rows:auto auto auto 1fr}#v-padrao>.card:nth-of-type(1){grid-column:1;grid-row:2/5}#v-padrao>.card:nth-of-type(2){grid-row:2}#v-padrao>.card:nth-of-type(3){grid-row:3}#v-padrao>.card:nth-of-type(4){grid-row:4}
+}
+@media(min-width:900px) and (pointer:fine){#cam{background:#dbe8f8;color:var(--ink)}}
 </style>
 </head>
 <body class="preso">
@@ -85,6 +133,7 @@ body.preso nav,body.preso #pg{display:none!important}body:not(.preso) #login{dis
 <button data-v="perfis" id="mPerfis" title="Perfis" hidden><svg class="ic" viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M17 3.5a4 4 0 0 1 0 7M19 14.5a5 5 0 0 1 3 4.5v2"/></svg><span>Perfis</span></button>
 <button id="sair" title="Sair"><svg class="ic" viewBox="0 0 24 24"><path d="M9 4H4v16h5M15 8l4 4-4 4M19 12H9"/></svg><span id="sairT">Sair</span></button>
 <button id="min" title="Minimizar ou expandir o menu" aria-label="Minimizar ou expandir o menu"><svg class="ic" viewBox="0 0 24 24"><path d="M11 6l-6 6 6 6M19 6l-6 6 6 6"/></svg><span>Minimizar</span></button></nav>
+<div id="bb" role="navigation" aria-label="Atalhos"><button data-v="painel"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>Painel</button><button data-v="bipar"><svg class="ic" viewBox="0 0 24 24"><path d="M3 5v14M7 5v14M11 5v14M14 5v14M18 5v14M21 5v14"/></svg>Bipar</button><button data-v="placas"><svg class="ic" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Estoque</button><button data-v="arm"><svg class="ic" viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13M7 21v-9h10v9M7 16h10"/></svg>Armazenar</button><button id="mais2"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Mais</button></div>
 <div id="sombra" hidden></div>
 <div id="pg">
 <header><button id="menu" aria-label="Abrir menu"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div><h1 id="tit">Painel</h1><small id="sub">Carregando…</small></div><span id="sync">Conectando</span></header>
@@ -97,9 +146,12 @@ body.preso nav,body.preso #pg{display:none!important}body:not(.preso) #login{dis
 <div id="locbox" class="row" style="margin-bottom:14px"><div><label for="site">Filial</label><select id="site"></select></div><div><label for="loc">Localização</label><select id="loc"></select></div></div>
 <div id="hero"><div class="top"><div><b class="pc" id="pc"></b><p id="pcT" style="margin-top:10px"></p></div><p id="pcL"></p></div><svg id="cb" preserveAspectRatio="none" viewBox="0 0 1000 100" role="img" aria-label="Progresso do inventário"></svg></div>
 <div id="alerta" hidden><div><b id="alT"></b><span id="alS"></span></div><button data-go="padrao">Ver placas</button></div><div id="kpis"></div>
-<div class="two"><div class="card"><h2>Placas por dias desde o lançamento</h2><div class="leg"><span><i style="background:var(--ok)"></i>Localizadas</span><span><i style="background:var(--miss)"></i>Perdidas</span></div><div id="idade"></div></div>
-<div><div class="card"><h2>Bipagens de hoje por pessoa</h2><div id="pessoas"></div></div><div class="card"><h2>Últimas bipagens</h2><div id="ult"></div></div></div></div>
-<div class="row"><button id="zap">Enviar resumo no WhatsApp</button><button class="sec" id="copPerd">Copiar placas perdidas</button></div>
+<div class="card" id="cIdade"><h2>Placas por dias desde o lançamento</h2><div class="leg"><span><i style="background:var(--ok)"></i>Localizadas</span><span><i style="background:var(--miss)"></i>Perdidas</span></div><div id="idade"></div></div>
+<div class="card sopc" id="cAnt"><h2>Perdidas há mais tempo</h2><div id="antigas"></div></div>
+<div class="card" id="cUlt"><h2>Últimas bipagens</h2><div id="ult"></div></div>
+<div class="card" id="cPes"><h2>Bipagens de hoje por pessoa</h2><div id="pessoas"></div></div>
+<div class="card" id="cArm"><h2>Armazenagem em andamento</h2><div id="armAnd"></div></div>
+<div class="row" id="acoes"><button id="zap">Enviar resumo no WhatsApp</button><button class="sec" id="copPerd">Copiar placas perdidas</button></div>
 </section>
 
 <section id="v-bipar" hidden>
@@ -110,7 +162,7 @@ body.preso nav,body.preso #pg{display:none!important}body:not(.preso) #login{dis
 <div class="card"><h2 id="bipT"></h2><div id="ult2"></div></div>
 </section>
 
-<section id="v-placas" hidden><div class="card"><input id="q" type="search" placeholder="Buscar código, descrição, placa ou local" aria-label="Buscar"><div id="chips"></div><div class="row" style="margin:8px 0"><button class="sec" id="copLista">Copiar placas</button><button class="sec" id="csv">Baixar planilha</button><button class="sec" id="limpa" hidden>Limpar filtros</button></div><p class="mut"><b id="qtd"></b> · Toque no título da coluna para ordenar. Dias em atraso são os que passaram do prazo.</p><div class="tw" tabindex="0" aria-label="Tabela de estoque"><table id="tb"><thead><tr id="th"></tr><tr id="tf"></tr></thead><tbody id="lista"></tbody></table><p class="mut" id="nada" hidden>Nenhuma placa com esses filtros.</p></div><button class="sec" id="mais" hidden>Mostrar mais</button></div></section>
+<section id="v-placas" hidden><div class="card"><input id="q" type="search" placeholder="Buscar código, descrição, placa ou local" aria-label="Buscar"><div id="chips"></div><div class="row" style="margin:8px 0"><button class="sec socel" id="filB" aria-expanded="false">Filtrar e ordenar</button><button class="sec" id="copLista">Copiar placas</button><button class="sec" id="csv">Baixar planilha</button><button class="sec" id="limpa" hidden>Limpar filtros</button></div><p class="mut"><b id="qtd"></b><span class="sopc"> · Toque no título da coluna para ordenar. Dias em atraso são os que passaram do prazo.</span></p><div class="tw" tabindex="0" aria-label="Tabela de estoque"><table id="tb"><thead><tr id="th"></tr><tr id="tf"></tr></thead><tbody id="lista"></tbody></table><p class="mut" id="nada" hidden>Nenhuma placa com esses filtros.</p></div><button class="sec" id="mais" hidden>Mostrar mais</button></div></section>
 
 <section id="v-arm" hidden>
 <div class="card"><div class="lado"><div><label for="est">Estoquista</label><select id="est"></select></div><div id="novoBox" hidden><label for="estN">Nome do estoquista</label><input id="estN" autocapitalize="characters" autocomplete="off" placeholder="Digite e aperte Enter"></div></div></div>
@@ -266,7 +318,7 @@ function biparVarias(t){
  mostra('res',bom?'ok':'ja',nv.length?pl(nv.length,'placa registrada','placas registradas')+' em '+aqui:'Todas já foram bipadas hoje',[[dentro.length,pl(dentro.length,'localizada','localizadas')],[man.length,pl(man.length,'movimentada manualmente','movimentadas manualmente'),man],[fora.length,pl(fora.length,'não está no estoque','não estão no estoque'),fora],[ja.length,pl(ja.length,'já bipada hoje','já bipadas hoje'),ja],[ign,pl(ign,'texto ignorado por não ser placa','textos ignorados por não serem placas')]],nv.length?'<button data-desf="inv">Desfazer tudo</button>':'');render();return true}
 function campo(id,um,varias,rot){
  const el=$(id),ok=$(id+'Ok'),lista=()=>{const p=pedacos(el.value);return p.length>1?leLista(el.value).u.length:p.length};
- const ver=()=>{const n=lista();ok.hidden=!el.value.trim();ok.textContent=rot(n);el.style.height='auto';el.style.height=Math.min(260,Math.max(58,el.scrollHeight+2))+'px'};
+ const ver=()=>{const n=lista();ok.hidden=!el.value.trim();ok.textContent=rot(n);el.style.height='auto';el.style.height=Math.min(260,Math.max(PC()?58:48,el.scrollHeight+2))+'px'};
  const vai_=()=>{const v=el.value;if(!v.trim())return;if(pedacos(v).length>1){if(varias(v)===false||$(id==='bip'?'local':'est').value.trim()==='')return;}else um(v);el.value='';ver()};
  el.onkeydown=e=>{if((e.key==='Enter'&&!e.shiftKey||e.key==='Tab')&&el.value.trim()){e.preventDefault();vai_()}};
  el.oninput=e=>{if(e.inputType!=='insertFromPaste'&&/\n$/.test(el.value)&&pedacos(el.value).length<2)return vai_(),ver();ver()};
@@ -367,7 +419,7 @@ function painel(){
  $('alerta').hidden=!sem;$('alT').textContent=pl(sem,'placa movimentada manualmente','placas movimentadas manualmente');$('alS').textContent='Prática não autorizada. '+pl(D.filter(x=>x.s==='manual'&&!x.m).length,'ainda perdida.','ainda perdidas.');
  $('pc').textContent=(f<n?Math.floor(pc*100):100)+'%';$('pcT').textContent=`${N(f)} de ${pl(n,'placa localizada','placas localizadas')} hoje`;$('pcL').textContent=n===f?'Inventário completo':n-f===1?'Falta 1 placa':`Faltam ${N(n-f)} placas`;
  $('cb').innerHTML=BARS.map(([x,w])=>`<rect x="${x}" y="0" width="${w}" height="100" fill="${x<pc*1000?'#ffffff':'#2f63b5'}"/>`).join('');
- const pa=at.filter(x=>!x.m).length,pd=di.filter(x=>!x.m).length,k=[['todas','--ink','Total de placas',n,'na base'],['loc','--ok','Localizadas',f,'bipadas hoje'],['perd','--miss','Perdidas',n-f,'ainda não bipadas hoje'],['atraso','--late','Em atraso',at.length,`mais de ${pl(lim(),'dia','dias')} · ${pl(pa,'perdida','perdidas')}`],['dia','--good','Em dia',di.length,`até ${pl(lim(),'dia','dias')} · ${pl(pd,'perdida','perdidas')}`]];
+ const pa=at.filter(x=>!x.m).length,pd=di.filter(x=>!x.m).length,k=[['todas','--ink','Total',n,'placas na base'],['loc','--ok','Localizadas',f,'bipadas hoje'],['perd','--miss','Perdidas',n-f,'ainda não bipadas hoje'],['atraso','--late','Em atraso',at.length,`mais de ${pl(lim(),'dia','dias')} · ${pl(pa,'perdida','perdidas')}`],['dia','--good','Em dia',di.length,`até ${pl(lim(),'dia','dias')} · ${pl(pd,'perdida','perdidas')}`]];
  k.push(['manual','--warn','Mov. manual',sem,'sem trabalho registrado']);
  $('kpis').innerHTML=k.map(x=>`<button data-f="${x[0]}"><span><i style="background:var(${x[1]})"></i>${x[2]}</span><b>${N(x[3])}</b><small>${x[4]}</small></button>`).join('');
  const L=lim(),B=[];if(L<=5)for(let i=0;i<=L;i++)B.push([i?i:-1e9,i,i?pl(i,'dia','dias'):'Hoje']);else B.push([-1e9,L,`Até ${L} dias`]);
@@ -376,7 +428,9 @@ function painel(){
  $('idade').innerHTML=rs.map(r=>{let s='';if(r[3]&&!cut){cut=true;s='<div class="cut">Em atraso daqui para baixo</div>'}return s+`<div class="bar" title="${r[1]} localizadas, ${r[2]} perdidas"><span class="${r[3]?'lt':''}">${r[0]}</span><div class="t">${r[1]?`<i style="width:${r[1]/mx*100}%;background:var(--ok)"></i>`:''}${r[2]?`<i style="width:${r[2]/mx*100}%;background:var(--miss)"></i>`:''}</div><em>${N(r[1]+r[2])}</em></div>`}).join('')+(sem?`<p class="mut">${pl(sem,'placa movimentada manualmente não tem data e não aparece','placas movimentadas manualmente não têm data e não aparecem')} aqui.</p>`:'');
  const g={};marks.forEach(m=>g[m.q]=(g[m.q]||0)+1);const ps=Object.entries(g).sort((x,y)=>y[1]-x[1]),pm=ps[0]?.[1]||1;
  $('pessoas').innerHTML=ps.slice(0,8).map(([n,v])=>`<div class="bar"><span>${esc(n)}</span><div class="t"><i style="width:${v/pm*100}%;background:var(--ok)"></i></div><em>${N(v)}</em></div>`).join('')||'<p class="mut">Ninguém bipou ainda.</p>';
- $('ult').innerHTML=ultimas(5).map(x=>linha(x)).join('')||'<p class="mut">Nenhuma bipagem ainda.</p>';
+ $('antigas').innerHTML=D.filter(x=>!x.m&&x.i!=null).sort((a,b)=>b.i-a.i).slice(0,12).map(x=>linha(x)).join('')||'<p class="mut">Nenhuma placa perdida.</p>';
+ const aa=nomes().map(n=>[n,armItens(n).length]).filter(x=>x[1]).sort((x,y)=>y[1]-x[1]),am=aa[0]?.[1]||1;$('armAnd').innerHTML=aa.map(([n,v])=>`<div class="bar"><span>${esc(n)}</span><div class="t"><i style="width:${v/am*100}%;background:var(--miss)"></i></div><em>${N(v)}</em></div>`).join('')||'<p class="mut">Nenhuma lista aberta.</p>';
+ $('ult').innerHTML=ultimas(PC()?12:4).map(x=>linha(x)).join('')||'<p class="mut">Nenhuma bipagem ainda.</p>';
 }
 function filtradas(){const t=q.trim().toUpperCase();const oc=ord&&TC.find(c=>c[0]===ord[0]),cmp=oc&&((a,b)=>{const x=oc[2](a),y=oc[2](b);if(x==null||y==null)return(x==null)-(y==null);return ord[1]*(typeof x==='number'?x-y:String(x).localeCompare(String(y),'pt-BR',{numeric:true}))});return doLoc().filter(x=>FIL[filtro][1](x)&&passa(x)&&(!t||(x.c+' '+x.desc+' '+x.item+' '+(x.m?.l||'')).toUpperCase().includes(t))).sort(cmp||((a,b)=>(b.i??1e6)-(a.i??1e6)))}
 /* colunas da tabela: [chave, título, valor para ordenar, tipo do filtro, texto do filtro] */
@@ -385,10 +439,10 @@ const TC=[['item','Código',x=>x.item,'t'],['desc','Descrição',x=>x.desc,'t'],
 let ord=null,FC={};
 const limpo=()=>!q&&filtro==='todas'&&!ord&&!Object.values(FC).some(Boolean);
 $('th').innerHTML=TC.map(([k,t,,f])=>`<th class="${f==='n'?'n':''}" data-k="${k}"><button data-ord="${k}">${t}<i></i></button></th>`).join('');
-$('tf').innerHTML=TC.map(([k,t,,f])=>`<th class="${k==='desc'?'w':k==='c'||k==='item'?'pl':''}">${f==='s'?`<select data-fc="${k}" aria-label="Filtrar ${t}"></select>`:`<input data-fc="${k}" aria-label="Filtrar ${t}" placeholder="${f==='n'?'Mín.':k==='d'?'dd/mm':'Pesquisar'}" autocomplete="off"${f==='n'?' type="number" inputmode="numeric"':''}>`}</th>`).join('');
+$('tf').innerHTML=TC.map(([k,t,,f])=>`<th data-t="${t}" class="${k==='desc'?'w':k==='c'||k==='item'?'pl':''}">${f==='s'?`<select data-fc="${k}" aria-label="Filtrar ${t}"></select>`:`<input data-fc="${k}" aria-label="Filtrar ${t}" placeholder="${f==='n'?'Mín.':k==='d'?'dd/mm':'Pesquisar'}" autocomplete="off"${f==='n'?' type="number" inputmode="numeric"':''}>`}</th>`).join('');
 $('tf').addEventListener('input',e=>{FC[e.target.dataset.fc]=e.target.value;max=100;placas()});
 function zera(){q='';$('q').value='';filtro='todas';FC={};ord=null;max=100;document.querySelectorAll('#tf input').forEach(x=>x.value='')}
-$('limpa').onclick=()=>{zera();placas()};
+$('filB').onclick=()=>{const a=$('v-placas').classList.toggle('filt');$('filB').setAttribute('aria-expanded',a)};$('limpa').onclick=()=>{zera();placas()};
 const passa=x=>TC.every(([k,,v,f,tx])=>{const a=FC[k];if(a===undefined||a==='')return true;const y=v(x);return f==='n'?y!=null&&y>=+a:f==='s'?y===a:sa(tx?tx(x):y).includes(sa(a))});
 const tr=x=>`<tr class="${x.s==='manual'?'mn':''}"><td>${esc(x.item)}</td><td class="w">${esc(x.desc)}</td><td class="n">${x.qt===''||x.qt==null?'':Number(x.qt).toLocaleString('pt-BR')}</td><td class="p">${esc(x.c)}</td><td class="n">${x.at==null?'<span class="tag man">Mov. manual</span>':x.at?`<b>${N(x.at)}</b>`:'0'}</td><td>${x.m?`<b>Localizada</b><small>${esc(x.m.q)}, ${dm(x.m.t)}</small><button class="lnk" data-tira="${esc(x.c)}">Desfazer</button>`:'Perdida'+(VU.has(x.c)?`<small>Vista em ${brDia(VU.get(x.c).dia).slice(0,5)}${VU.get(x.c).l?', '+esc(VU.get(x.c).l):''}</small>`:'')}</td><td>${x.m?esc(x.m.l)||'Não informado':'–'}</td></tr>`;
 function cabeca(){
@@ -401,20 +455,21 @@ function placas(){cabeca();
 const PAD=()=>[0,doLoc().filter(x=>x.s==='manual'),doOrf(),F,doLoc().filter(x=>x.nt>1)];
 function padrao(){const p=PAD(),vz=[0,'Nenhuma placa movimentada manualmente.','Nenhuma placa só nos trabalhos.','Nenhuma placa bipada fora da base.','Nenhuma placa com mais de um trabalho.'];$('padF').textContent=site||loc?`Mostrando ${[site&&'filial '+site,loc&&'localização '+loc].filter(Boolean).join(', ')}. Mude o filtro no Painel.`:'';
  for(let i=1;i<5;i++){$('n'+i).textContent=N(p[i].length);$('p'+i).innerHTML=p[i].map(x=>linha(x,true)).join('')||`<p class="mut">${vz[i]}</p>`}}
+const PC=()=>innerWidth>=900;let larg=PC();addEventListener('resize',()=>{if(PC()!==larg){larg=PC();menu(false);render()}});
 let agendado=false;function render(){if(agendado)return;agendado=true;setTimeout(()=>{agendado=false;desenha()},30)}
 function desenha(){
  calc();sync();const tem=!!base.length;
  $('sub').textContent=tem?`${info.nome||'Base'} · ${dm(info.em)}`:modo==='carregando'?'Carregando…':'Nenhuma base carregada';
  for(const v of['painel','bipar','placas','arm','hist','padrao','perfis','base'])$('v-'+v).hidden=v!==view||(!tem&&v!=='base'&&v!=='perfis');
  $('v-vazio').hidden=tem||view==='base'||view==='perfis'||modo==='carregando';
- document.querySelectorAll('nav [data-v]').forEach(b=>b.dataset.v===view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ document.querySelectorAll('nav [data-v],#bb [data-v]').forEach(b=>b.dataset.v===view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
  if(tem&&view==='painel')painel();document.querySelector('main').classList.toggle('lg',view==='placas');if(tem&&view==='placas')placas();if(tem&&view==='padrao')padrao();if(tem&&view==='arm')arm();if(tem&&view==='hist')hist();const na=new Set(Object.values(A()).filter(l=>l.aberta).flatMap(l=>Object.keys(l.m||{}))).size;$('nArm').hidden=!na;$('nArm').textContent=na;
  $('tit').textContent={painel:'Painel',bipar:'Bipar',placas:'Estoque',arm:'Controle de armazenagem',hist:'Histórico',perfis:'Perfis',padrao:'Fora do padrão',base:'Base'}[view];const np=P.filter(x=>x.s==='manual').length+O.length+F.length;$('nPad').hidden=!np;$('nPad').textContent=np;
- if(view==='bipar'){$('bipT').textContent=`${N(P.filter(x=>x.m).length)} de ${N(P.length)} localizadas hoje`;$('ult2').innerHTML=ultimas(8).map(x=>linha(x)).join('')||'<p class="mut">As bipagens aparecem aqui.</p>';if(!$('res').innerHTML)res('','Pronto para bipar','','O resultado de cada placa aparece aqui.')}
+ if(view==='bipar'){$('bipT').textContent=`${N(P.filter(x=>x.m).length)} de ${N(P.length)} localizadas hoje`;$('ult2').innerHTML=ultimas(PC()?20:5).map(x=>linha(x)).join('')||'<p class="mut">As bipagens aparecem aqui.</p>';if(!$('res').innerHTML)res('','Pronto para bipar','','O resultado de cada placa aparece aqui.')}
  if(view==='base'){$('baseInfo').textContent=tem?`Base atual: ${info.nome||'sem nome'}, com ${pl(base.length,'placa','placas')}, carregada em ${dm(info.em)}.`:'Nenhuma base carregada ainda.';if(document.activeElement!==$('lim'))$('lim').value=lim();$('lim').disabled=!tem;$('atual').hidden=!tem||modo==='demo';if(!$('novo').disabled)$('novo').textContent=$('atual').hidden?'Carregar base':'Apagar histórico e começar do zero';$('novo').className=$('atual').hidden?'':'sec';slots()}
 }
 function menu(a){document.body.classList.toggle('aberto',a);$('sombra').hidden=!a}
-$('menu').onclick=()=>menu(true);$('sombra').onclick=()=>menu(false);addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+$('menu').onclick=$('mais2').onclick=()=>menu(true);$('sombra').onclick=()=>menu(false);addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 function mini(v){document.body.classList.toggle('mini',v);$('min').setAttribute('aria-expanded',!v)}mini(ls.get('mini',false));$('min').onclick=()=>{if(innerWidth<900)return menu(false);const v=!document.body.classList.contains('mini');mini(v);ls.set('mini',v)};
 function vai(v){if(v!==view&&scan)fechaCam();view=v;menu(false);$(v==='arm'?'camSlot2':'camSlot1').append($('camBox'));scrollTo(0,0);desenha();if((v==='bipar'||v==='arm')&&matchMedia('(pointer:fine)').matches)$(v==='arm'?'abip':'bip').focus()}
 let tt;function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3500)}
